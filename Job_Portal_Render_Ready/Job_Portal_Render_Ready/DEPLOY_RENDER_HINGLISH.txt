@@ -1,0 +1,13 @@
+JOB PORTAL - RENDER DEPLOYMENT (FREE SETUP)
+
+1) GitHub repo me updated project files upload/commit karein.
+2) Render Dashboard -> New + -> Blueprint -> GitHub repository select karein.
+3) Render root folder me render.yaml detect karega; service create karke deploy karein.
+4) Deploy successful hone par Render ka .onrender.com URL open karein.
+
+Is bundle me requirements.txt UTF-8 kiya, Gunicorn/Render config add ki, app startup par DB initialize ki, jobs table + application status migration add ki, aur local browser auto-open hata diya.
+
+IMPORTANT FREE PLAN:
+Free Render service ka filesystem ephemeral hota hai. Is config me SQLite database aur uploaded resumes /tmp me store honge; restart/redeploy ke baad data/resumes reset ya lost ho sakte hain. Permanent data ke liye managed database (PostgreSQL) aur file storage, ya paid persistent disk chahiye.
+
+Cloudflare Workers URL alag rahega. Flask app ko Render par deploy karne ke baad naya Render URL use karein.
