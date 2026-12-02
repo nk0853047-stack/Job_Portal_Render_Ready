@@ -380,6 +380,7 @@ def shortlist_candidate(application_id):
     flash("Candidate shortlisted successfully!")
 
     return redirect(url_for("recruiter_shortlisted"))
+
 # ---------------- REGISTER ----------------
 
 @app.route("/register", methods=["GET", "POST"])
@@ -387,44 +388,61 @@ def register():
 
     if request.method == "POST":
 
-        name = request.form.get("name")
-        email = request.form.get("email")
-        password = request.form.get("password")
-        confirm_password = request.form.get("confirm_password")
-        role = request.form.get("role")
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+        role = request.form.get("role", "").strip().lower()
+
+        # Validate fields
+        if not name or not email or not password or not role:
+            flash("Please fill all required fields.")
+            return redirect(url_for("register"))
 
         if password != confirm_password:
             flash("Passwords do not match.")
             return redirect(url_for("register"))
 
+        if role not in ["candidate", "recruiter"]:
+            flash("Please select a valid role.")
+            return redirect(url_for("register"))
+
+        # Keep role format compatible with existing dashboard routes
+        if role == "recruiter":
+            role = "Recruiter"
+        else:
+            role = "candidate"
+
         conn = get_db()
 
-        existing_user = conn.execute(
-            "SELECT * FROM users WHERE email = ?",
-            (email,)
-        ).fetchone()
+        try:
+            existing_user = conn.execute(
+                "SELECT id FROM users WHERE LOWER(TRIM(email)) = ?",
+                (email,)
+            ).fetchone()
 
-        if existing_user:
-            conn.close()
-            flash("Email already registered. Please login.")
+            if existing_user:
+                flash("Email already registered. Please login.")
+                return redirect(url_for("login"))
+
+            conn.execute("""
+                INSERT INTO users (name, email, password, role)
+                VALUES (?, ?, ?, ?)
+            """, (name, email, password, role))
+
+            conn.commit()
+
+            flash("Registration successful! Please login.")
+
             return redirect(url_for("login"))
 
-        conn.execute("""
-            INSERT INTO users
-            (name, email, password, role)
-            VALUES (?, ?, ?, ?)
-        """, (
-            name,
-            email,
-            password,
-            role
-        ))
+        except Exception as e:
+            conn.rollback()
+            print("REGISTER ERROR:", repr(e))
+            flash("Registration failed. Please try again.")
 
-        conn.commit()
-        conn.close()
-
-        flash("Registration successful! Please login.")
-        return redirect(url_for("login"))
+        finally:
+            conn.close()
 
     return render_template("register.html")
 # ================================
@@ -436,36 +454,57 @@ def login():
 
     if request.method == "POST":
 
-        role = request.form.get("role")
-        email = request.form.get("email")
-        password = request.form.get("password")
+        role = request.form.get("role", "").strip().lower()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not email or not password or role not in ["candidate", "recruiter"]:
+            flash("Please enter valid login details.")
+            return redirect(url_for("login"))
 
         conn = get_db()
 
-        user = conn.execute(
-            """
-            SELECT * FROM users
-            WHERE email = ? AND password = ? AND role = ?
-            """,
-            (email, password, role)
-        ).fetchone()
+        try:
+            user = conn.execute("""
+                SELECT *
+                FROM users
+                WHERE LOWER(TRIM(email)) = ?
+                  AND password = ?
+                  AND LOWER(TRIM(role)) = ?
+            """, (email, password, role)).fetchone()
 
-        conn.close()
+        except Exception as e:
+            print("LOGIN ERROR:", repr(e))
+            user = None
+
+        finally:
+            conn.close()
 
         if user:
+
+            session.clear()
 
             session["user_id"] = user["id"]
             session["name"] = user["name"]
             session["email"] = user["email"]
-            session["role"] = user["role"]
 
-            if role == "candidate":
-                return redirect(url_for("candidate_dashboard"))
+            # Standardize role
+            if user["role"].strip().lower() == "recruiter":
+                session["role"] = "Recruiter"
 
-            elif role == "Recruiter":
-                return redirect(url_for("Recruiter_dashboard"))
+                return redirect(
+                    url_for("Recruiter_dashboard")
+                )
+
+            else:
+                session["role"] = "candidate"
+
+                return redirect(
+                    url_for("candidate_dashboard")
+                )
 
         flash("Invalid Email or Password")
+
         return redirect(url_for("login"))
 
     return render_template("login.html")
