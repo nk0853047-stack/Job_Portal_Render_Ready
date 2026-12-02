@@ -1,99 +1,128 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>Job Portal</title>
-<link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal | Find Your Dream Career</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+<body class="homepage">
 
-<body>
-  <nav>
-    <div class="logo">Job<span>Portal</span></div>
-    <div class="navlinks">
-      <a href="/">Home</a><a href="/jobs">Find Jobs</a><a href="/dashboard">My Applications</a><a class="login"
-        href="/recruiter">Recruiter</a><a href="/register">Registration</a>
-    </div>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">YOUR CAREER STARTS HERE</p>
-      <h1>Find the right <span>job</span> for your future.</h1>
-      <p class="sub">Discover opportunities from growing startups and leading companies. Apply, learn and build your
-        career.</p>
-      <form class="search" action="/jobs">
-        <input name="q" placeholder="Job title, skill or company">
-        <input name="location" placeholder="Location / Remote">
-        <button>Search Jobs</button>
-      </form>
-      <div class="stats"><b>500+</b> jobs &nbsp; <b>120+</b> companies &nbsp; <b>10k+</b> students
-      </div>
-    </div>
-    <div class="hero-card">
-      <div class="mini-top"><span>✨ Featured Opportunity</span><span>♡</span></div>
-      <div class="company-icon">TN</div>
-      <h3>Frontend Developer</h3>
-      <p>TechNova Labs · Remote</p>
-      <div class="tags"><span>JavaScript</span><span>React</span><span>CSS</span></div>
-      <div class="offer"><b>₹8,000/mo</b><small>3 Months</small></div>
-      <a class="primary full" href="/job/1">View Opportunity →</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">EXPLORE</p>
-        <h2>Latest job Opportunities</h2>
-      </div><a href="/jobs">View all →</a>
-    </div>
-    <div class="grid">
-
-      <article class="job-card">
-        <div class="company-icon">TE</div>
-        <div class="job-main"><span class="pill">Remote</span>
-          <h3>Frontend Developer</h3>
-          <p>TechNova Labs</p>
-          <div class="tags"><span>B.Tech</span><span>Full Time</span></div>
+    <nav class="home-nav">
+        <a href="/" class="logo">Job<span>Portal.</span></a>
+        <div class="navlinks">
+            <a class="home-active" href="/">Home</a>
+            <a href="/jobs">Find Jobs</a>
+            <a href="/dashboard">My Applications</a>
+            <a class="login" href="/recruiter">Recruiter</a>
+            <a class="register-nav" href="/register">Registration</a>
         </div>
-        <div class="job-foot"><b>₹35,000/month</b><a href="/job/1">Details</a></div>
-      </article>
+    </nav>
 
-      <article class="job-card">
-        <div class="company-icon">CO</div>
-        <div class="job-main"><span class="pill">Bengaluru</span>
-          <h3>Python Developer</h3>
-          <p>CodeCraft</p>
-          <div class="tags"><span>B.Tech</span><span>Full Time</span></div>
+    <main>
+        <section class="hero home-hero">
+            <div class="hero-text home-hero-text">
+                <p class="eyebrow">✦ &nbsp; YOUR CAREER STARTS HERE</p>
+                <h1>Find the right <span>job</span><br>for your future.</h1>
+                <p class="sub">Discover opportunities from growing startups and leading companies. Apply, learn and build your career with confidence.</p>
+
+                <form class="search home-search" action="/jobs" method="GET">
+                    <label class="search-input-wrap">
+                        <span aria-hidden="true">⌕</span>
+                        <input name="q" placeholder="Job title, skill or company" aria-label="Job title, skill or company">
+                    </label>
+                    <label class="search-input-wrap">
+                        <span aria-hidden="true">⌖</span>
+                        <input name="location" placeholder="Location / Remote" aria-label="Location or remote">
+                    </label>
+                    <button type="submit">Search Jobs <span>→</span></button>
+                </form>
+
+                <div class="stats home-stats">
+                    <div><strong>500+</strong><span>Active Jobs</span></div>
+                    <div><strong>120+</strong><span>Companies</span></div>
+                    <div><strong>10k+</strong><span>Job Seekers</span></div>
+                </div>
+            </div>
+
+            <div class="home-hero-side">
+                <div class="featured-label">✦ &nbsp; Featured Opportunity</div>
+                <article class="hero-card home-feature-card">
+                    <div class="feature-card-top">
+                        <div class="company-icon">TN</div>
+                        <span class="feature-badge">FEATURED</span>
+                    </div>
+                    <p class="feature-company">TechNova Labs <span>·</span> Remote</p>
+                    <h2>Frontend Developer</h2>
+                    <p class="feature-copy">Build engaging digital experiences with a creative and collaborative team.</p>
+                    <div class="tags"><span>JavaScript</span><span>React</span><span>CSS</span></div>
+                    <div class="offer">
+                        <div><strong>₹8,000/mo</strong><small>Monthly stipend</small></div>
+                        <div class="feature-duration"><strong>3 Months</strong><small>Duration</small></div>
+                    </div>
+                    <a class="primary full" href="/job/1">View Opportunity <span>→</span></a>
+                </article>
+                <div class="floating-note"><span>✓</span> Your next opportunity awaits!</div>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <p>Helping talented people connect with great companies</p>
+            <div><span>✦ Career Growth</span><span>✦ Top Companies</span><span>✦ Easy Applications</span><span>✦ Better Opportunities</span></div>
+        </section>
+
+        <section class="section home-jobs-section">
+            <div class="section-head home-section-head">
+                <div>
+                    <p class="eyebrow">EXPLORE OPPORTUNITIES</p>
+                    <h2>Latest Job Opportunities</h2>
+                    <p class="home-section-subtitle">Find exciting opportunities that match your skills and ambitions.</p>
+                </div>
+                <a href="/jobs" class="home-view-all">View all jobs <span>→</span></a>
+            </div>
+
+            <div class="grid home-job-grid">
+                <article class="job-card home-job-card">
+                    <div class="home-job-top"><div class="company-icon">TE</div><span class="pill">Remote</span></div>
+                    <div class="job-main"><h3>Frontend Developer</h3><p>TechNova Labs</p><div class="tags"><span>B.Tech</span><span>Full Time</span></div></div>
+                    <div class="job-foot"><strong>₹35,000/month</strong><a href="/job/1">Details <span>→</span></a></div>
+                </article>
+
+                <article class="job-card home-job-card">
+                    <div class="home-job-top"><div class="company-icon purple">CO</div><span class="pill">Bengaluru</span></div>
+                    <div class="job-main"><h3>Python Developer</h3><p>CodeCraft</p><div class="tags"><span>B.Tech</span><span>Full Time</span></div></div>
+                    <div class="job-foot"><strong>₹45,000/month</strong><a href="/job/2">Details <span>→</span></a></div>
+                </article>
+
+                <article class="job-card home-job-card">
+                    <div class="home-job-top"><div class="company-icon orange">PI</div><span class="pill">Remote</span></div>
+                    <div class="job-main"><h3>UI/UX Designer</h3><p>PixelWorks</p><div class="tags"><span>Design</span><span>Full Time</span></div></div>
+                    <div class="job-foot"><strong>₹40,000/month</strong><a href="/job/3">Details <span>→</span></a></div>
+                </article>
+
+                <article class="job-card home-job-card">
+                    <div class="home-job-top"><div class="company-icon blue">IN</div><span class="pill">Delhi</span></div>
+                    <div class="job-main"><h3>Data Analyst</h3><p>InsightHub</p><div class="tags"><span>Analytics</span><span>Full Time</span></div></div>
+                    <div class="job-foot"><strong>₹50,000/month</strong><a href="/job/4">Details <span>→</span></a></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-cta">
+            <div><p class="eyebrow">YOUR FUTURE STARTS NOW</p><h2>Ready for your next opportunity?</h2><p>Create your account and take the first step towards your dream career.</p></div>
+            <a href="/register">Create Free Account <span>→</span></a>
+        </section>
+    </main>
+
+    <footer class="home-footer">
+        <div class="home-footer-content">
+            <div><a href="/" class="logo">Job<span>Portal.</span></a><p>Connecting talent with opportunities.<br>Building brighter careers together.</p></div>
+            <div><h4>Quick Links</h4><a href="/">Home</a><a href="/jobs">Find Jobs</a><a href="/dashboard">My Applications</a></div>
+            <div><h4>For Recruiters</h4><a href="/recruiter">Recruiter Dashboard</a><a href="/register">Create Account</a></div>
         </div>
-        <div class="job-foot"><b>₹45,000/month</b><a href="/job/2">Details</a></div>
-      </article>
+        <div class="home-copyright">© 2026 Job Portal. All Rights Reserved.</div>
+    </footer>
 
-      <article class="job-card">
-        <div class="company-icon">PI</div>
-        <div class="job-main"><span class="pill">Remote</span>
-          <h3>UI/UX Designer</h3>
-          <p>PixelWorks</p>
-          <div class="tags"><span>B.Tech</span><span>Full Time</span></div>
-        </div>
-        <div class="job-foot"><b>₹40,000/month</b><a href="/job/3">Details</a></div>
-      </article>
-
-      <article class="job-card">
-        <div class="company-icon">IN</div>
-        <div class="job-main"><span class="pill">Delhi</span>
-          <h3>Data Analyst</h3>
-          <p>InsightHub</p>
-          <div class="tags"><span>B.Tech</span><span>Full Time</span></div>
-        </div>
-        <div class="job-foot"><b>₹50,000/month</b><a href="/job/4">Details</a></div>
-      </article>
-
-    </div>
-  </section>
-
-  <footer>© 2026 Job Portal</footer>
-  <script src="/static/js/script.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
-
 </html>
